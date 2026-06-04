@@ -10,6 +10,8 @@ import com.poo.projeto.custo_de_impressao_3d.model.ProjetoImpressao;
 import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -25,7 +27,7 @@ import javafx.stage.Stage;
 public class App extends Application {
 	private Stage primaryStage;
 	
-	//Classe calculadora
+	//instancia da Classe calculadora
 	
 	private CalculadoraCusto calcular = new CalculadoraCusto();
 //	Impressoras
@@ -51,14 +53,13 @@ public class App extends Application {
 	private Label descInfo = new Label();
 	private ImageView viewImpressora = new ImageView();
 //Informções do resultado
-	Label lblMaterialValor = new Label();
-	Label lblMaterialFormula = new Label();
-	Label lblEnergiaValor = new Label();
-	Label lblEnergiaFormula = new Label();
-	Label lblImpressora = new Label();
-	Label lblImpressoraFormula = new Label();
-	Label lblManutencao = new Label();
-	Label lblManutencaoFormula = new Label();
+	private Label lblMaterialValor = new Label();
+	private Label lblEnergiaValor = new Label();
+	private Label lblEnergiaFormula = new Label();
+	private Label lblImpressora = new Label();
+	private Label lblImpressoraFormula = new Label();
+	private Label lblManutencao = new Label();
+	private Label lblManutencaoFormula = new Label();
 //	@SuppressWarnings("exports")
 	
 	private VBox vbProjectInformation() {
@@ -158,6 +159,22 @@ public class App extends Application {
 		
 		Button btnCalcular = new Button("Calcular");
 		btnCalcular.getStyleClass().add("btnCalcular");
+		btnCalcular.setOnAction(e->{
+			if(comboboxModelo.getValue() == null || comboboxMaterial.getValue() == null){
+				Alert erroForm = new Alert(Alert.AlertType.ERROR);
+				erroForm.setTitle("ERRO");
+				if(comboboxModelo.getValue() == null && comboboxMaterial.getValue() == null) {
+					erroForm.setContentText("Selecione o modelo e o material da impressora");
+				}
+				else if(comboboxModelo.getValue() == null) {
+					erroForm.setContentText("Selecione o modelo da impressora");
+				}else if(comboboxMaterial.getValue() == null){
+					erroForm.setContentText("Selecione o material da impressora");
+				}
+				erroForm.show();
+			}
+			
+		});
 		
 		container.getChildren().addAll(titulo,hbModeloImpressora, hbMaterial, hbCaminhoProjeto, hbDescProjeto, hbQtdMaterial, hbTempoImpressao, hbCustoEnergia, hbValorMaoObra, hbMargemLucro, btnCalcular);
 		return container;	
@@ -165,15 +182,16 @@ public class App extends Application {
 	VBox vbPrinterInformation() {
 		VBox container = new VBox();
 		container.getStyleClass().add("section");
-		ProjetoImpressao projeto = new ProjetoImpressao();
 	    Label titulo = new Label("Impressora Selecionada");
 	    titulo.getStyleClass().add("h2");
+	    lblImpressoraInfo.getStyleClass().add("h2");
 
 	    HBox hbImpressora = new HBox();
-	    viewImpressora.setFitHeight(500);
-	    viewImpressora.setFitWidth(500);
+	    viewImpressora.setFitHeight(400);
+	    viewImpressora.setFitWidth(400);
 
 	    VBox vbImpressora = new VBox();
+	    vbImpressora.getStyleClass().add("card");
 	    hbImpressora.getChildren().addAll(viewImpressora, vbImpressora);
 
 	    HBox hbValor = new HBox();
@@ -186,8 +204,8 @@ public class App extends Application {
 	    hbDesc.getChildren().add(descInfo);
 
 	    hbValor.getChildren().addAll(lblValor, fieldValorInfo);
-	    vbImpressora.getChildren().addAll(lblImpressoraInfo, hbValor, hbPotencia, hbDesc);
-	    container.getChildren().addAll(titulo, hbImpressora);
+	    vbImpressora.getChildren().addAll( hbValor, hbPotencia, hbDesc);
+	    container.getChildren().addAll(titulo, lblImpressoraInfo,hbImpressora);
 	    return container;
 	}
 	private VBox vbResults() {
@@ -198,22 +216,27 @@ public class App extends Application {
 		
 		HBox cards = new HBox(20);
 		VBox cardCustoMaterial = new VBox();
+		cardCustoMaterial.getStyleClass().add("card");
 		Label lblCustoMaterial = new Label("Custo do Material");
+		Label lblMaterialFormula = new Label("");
 		cardCustoMaterial.getChildren().addAll(lblCustoMaterial,lblMaterialValor, lblMaterialFormula);
 		
 		VBox cardCustoEnergia = new VBox();
+		cardCustoEnergia.getStyleClass().add("card");
 		Label lblCustoEnergia = new Label("Custo de Energia");
 		cardCustoEnergia.getChildren().addAll(lblCustoEnergia, lblEnergiaValor, lblEnergiaFormula);
 		
 		VBox cardCustoImpressora = new VBox();
+		cardCustoImpressora.getStyleClass().add("card");
 		Label lblCustoImpressora = new Label("Custo da Impressora");
 		cardCustoImpressora.getChildren().addAll(lblCustoImpressora, lblImpressora, lblImpressoraFormula);
 		
 		VBox cardCustoManutencao = new VBox();
+		cardCustoManutencao.getStyleClass().add("card");
 		Label lblCustoManutencao = new Label("Custo de Manutenção");
-
 		cardCustoManutencao.getChildren().addAll(lblCustoManutencao, lblManutencao, lblManutencaoFormula);
 		cards.getChildren().addAll(cardCustoMaterial, cardCustoEnergia, cardCustoImpressora, cardCustoManutencao);
+		
 		HBox hbResultados = new HBox();
 		VBox vbCustoTotal = new VBox();
 		VBox vbValorSugerido = new VBox();
@@ -225,6 +248,12 @@ public class App extends Application {
 	@Override
     public void start(Stage stage) {
 		this.primaryStage = stage;
+		lblImpressoraInfo.getStyleClass().add("labelImpressoraInfo");
+		fieldValorInfo.getStyleClass().add("labelImpressoraInfo");
+		fieldPotenciaInfo.getStyleClass().add("labelImpressoraInfo");
+		descInfo.getStyleClass().add("labelImpressoraInfo");
+		viewImpressora.getStyleClass().add("labelImpressoraInfo");
+		
 		VBox root = new VBox(10);
 		HBox hbForm = new HBox(20);
 		hbForm.getChildren().addAll(vbProjectInformation(), vbPrinterInformation());

@@ -1,0 +1,24 @@
+.label-form {
+    -fx-min-width: 220px;
+    -fx-pref-width: 220px;
+    -fx-max-width: 220px;
+}
+.section{
+}
+.root{
+	-fx-font-size: 14px;
+}
+.h2{
+	-fx-font-size: 24px;
+}
+.field {
+    -fx-pref-width: 250px;
+}
+.mini-field{
+	-fx-pref-width: 50px;
+}
+
+.text-area {
+    -fx-pref-width: 250px;
+    -fx-pref-height: 100px;
+}

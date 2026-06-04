@@ -4,8 +4,20 @@
     -fx-max-width: 220px;
 }
 .section{
+	-fx-border-color: black;
+	-fx-border-width: 1px;
+	-fx-padding:10px;
+}
+.card{
+	-fx-border-color: black;
+	-fx-border-width: 1px;
+	-fx-padding:5px;
+}
+.labelImpressoraInfo{
+	
 }
 .root{
+	-fx-padding: 10px;
 	-fx-font-size: 14px;
 }
 .h2{

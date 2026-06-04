@@ -5,8 +5,8 @@ import com.poo.projeto.custo_de_impressao_3d.model.MaterialImpressao;
 
 public class CalculadoraCusto {
 
-    public double calcularMaterialReal(double materialPrevisto) {
-        return materialPrevisto * 1.10;
+    public double calcularCustoMaterial(double gramasUsadas, MaterialImpressao material) {
+        return gramasUsadas * material.getCustoPorGrama();
     }
 
     public double calcularCustoEnergia(Impressora3D impressora, double horasImpressao, double valorKwh) {
@@ -33,7 +33,7 @@ public class CalculadoraCusto {
         return custoMaterial + custoEnergia + custoMaquina + custoMaoObra + manutencao;
     }
 
-    public double calcularValorVenda(double custoTotal, double porcentagemLucro) {
+    public double calcularMargemLucro(double custoTotal, double porcentagemLucro) {
 
         return custoTotal * (1 + porcentagemLucro / 100.0);
     }

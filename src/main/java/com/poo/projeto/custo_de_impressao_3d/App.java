@@ -8,7 +8,6 @@ import com.poo.projeto.custo_de_impressao_3d.model.MaterialImpressao;
 import com.poo.projeto.custo_de_impressao_3d.model.ProjetoImpressao;
 
 import javafx.application.Application;
-import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
@@ -31,17 +30,13 @@ public class App extends Application {
 	
 	private CalculadoraCusto calcular = new CalculadoraCusto();
 //	Impressoras
-	private Impressora3D ender3 = new Impressora3D("Ender 3", 1500.0, 350.0, "/img/ender3.png", "ender 3 é inicial");
-	private Impressora3D k1 = new Impressora3D("Creality K1", 3500.0, 500, "/img/k1.png", "k1 é bom");
-	private Impressora3D bambu_a1 = new Impressora3D("Bambu Lab A1", 4200.0, 400, "/img/bambu_a1.png", "Bambu 1 é boa");
-//	Impressora selecionada
-	private Impressora3D impressoraSelecionada = new Impressora3D();
+	private Impressora3D ender3 = new Impressora3D("Ender 3", 1500.0, 350.0, "/img/ender3.png", "A Ender 3, da Creality, é uma das impressoras 3D do tipo FDM (Modelagem por Deposição Fundida) mais populares e vendidas no mundo. É mundialmente reconhecida pelo seu excelente custo-benefício, estrutura robusta em alumínio e comunidade aberta (open-source) de entusiastas.");
+	private Impressora3D k1 = new Impressora3D("Creality K1", 3500.0, 500, "/img/k1.png", "A Creality K1 é uma impressora 3D do tipo FDM (Modelagem por Deposição Fundida) de alta velocidade, projetada para unir agilidade e qualidade. Reconhecida por seu sistema CoreXY, ela alcança velocidades de até 600 mm/s e acelerações de 20000 mm/s², imprimindo até 12 vezes mais rápido que modelos tradicionais.");
+	private Impressora3D bambu_a1 = new Impressora3D("Bambu Lab A1", 4200.0, 400, "/img/bambu_a1.png", "A Bambu Lab A1 é uma impressora 3D FDM de alta velocidade e alto desempenho, projetada para oferecer uma experiência \"plug and play\". Famosa pela sua calibração totalmente automática e facilidade de uso, dispensa configurações manuais complexas. É a escolha ideal tanto para iniciantes quanto para profissionais que buscam excelência e agilidade.");
 // 	Materiais
 	private MaterialImpressao baixa = new MaterialImpressao("PLA baixa densidade", "Baixa", 0.08);
 	private MaterialImpressao media = new MaterialImpressao("PLA média densidade", "Média", 0.12);
 	private MaterialImpressao alta = new MaterialImpressao("PLA alta densidade", "Alta", 0.18);
-//	Material selecionado
-	private MaterialImpressao materialSelecionado = new MaterialImpressao();
 //	Projeto que o usuario está fazendo
 	ProjetoImpressao projeto = new ProjetoImpressao();
 	
@@ -51,15 +46,14 @@ public class App extends Application {
 	private Label fieldValorInfo = new Label();
 	private Label fieldPotenciaInfo = new Label();
 	private Label descInfo = new Label();
-	private ImageView viewImpressora = new ImageView();
+	private ImageView viewImpressora = new ImageView(); 
 //Informções do resultado
 	private Label lblMaterialValor = new Label();
 	private Label lblEnergiaValor = new Label();
-	private Label lblEnergiaFormula = new Label();
 	private Label lblImpressora = new Label();
-	private Label lblImpressoraFormula = new Label();
-	private Label lblManutencao = new Label();
-	private Label lblManutencaoFormula = new Label();
+	private Label lblMaodeObra = new Label();
+	private Label lblCustoTotal = new Label("R$ —");
+	private Label lblValorVenda = new Label("R$ —");
 //	@SuppressWarnings("exports")
 	
 	private VBox vbProjectInformation() {
@@ -75,15 +69,19 @@ public class App extends Application {
 		comboboxModelo.getItems().addAll(ender3, k1, bambu_a1);
 		comboboxModelo.getStyleClass().add("field");
 		comboboxModelo.setOnAction(e -> {
-		    impressoraSelecionada = comboboxModelo.getValue();
+		    projeto.setImpressoraUsada(comboboxModelo.getValue());
 		    
-		    lblImpressoraInfo.setText(impressoraSelecionada.getModelo());
-		    fieldValorInfo.setText(String.valueOf(impressoraSelecionada.getPreco()));
-		    fieldPotenciaInfo.setText(String.valueOf(impressoraSelecionada.getPotencia()));
-		    descInfo.setText(impressoraSelecionada.getDescricao());
+		    lblImpressoraInfo.setText(projeto.getImpressoraUsada().getModelo());
+		    fieldValorInfo.setText(String.valueOf(projeto.getImpressoraUsada().getPreco()));
+		    fieldPotenciaInfo.setText(String.valueOf(projeto.getImpressoraUsada().getPotencia()));
+		    descInfo.setText(projeto.getImpressoraUsada().getDescricao());
 		    
-		    Image img = new Image(getClass().getResourceAsStream(impressoraSelecionada.getCaminhoImagem()));
-		    viewImpressora.setImage(img);
+		    try {
+		        Image img = new Image(getClass().getResourceAsStream(projeto.getImpressoraUsada().getCaminhoImagem()));
+		        viewImpressora.setImage(img);
+		    } catch (Exception ex) {
+		        viewImpressora.setImage(null);
+		    }
 		});
 		
 		hbModeloImpressora.getChildren().addAll(lblModelo,comboboxModelo);
@@ -94,9 +92,8 @@ public class App extends Application {
 		lblMaterial.getStyleClass().add("label-form");
 		ComboBox<MaterialImpressao> comboboxMaterial = new ComboBox<>();
 		comboboxMaterial.getItems().addAll(baixa, media, alta);
-		comboboxMaterial.getStyleClass().add("field");
 		comboboxMaterial.setOnAction(e->{
-			materialSelecionado = comboboxMaterial.getValue();
+			projeto.setMaterialUsado(comboboxMaterial.getValue());
 		});
 		hbMaterial.getChildren().addAll(lblMaterial, comboboxMaterial);
 		
@@ -105,21 +102,15 @@ public class App extends Application {
 		lblCaminhoProjeto.getStyleClass().add("label-form");
 		Button btnCaminhoProjeto= new Button("Selecionar");
 		btnCaminhoProjeto.getStyleClass().add("field");
-		FileChooser fcCaminhoProjeto = new FileChooser();
-		fcCaminhoProjeto.setTitle("Selecionar Projeto");
-		fcCaminhoProjeto.getExtensionFilters().add(new FileChooser.ExtensionFilter("Arquivos de Projeto", "*.stl"));
-		btnCaminhoProjeto.setOnAction(e -> {
-		    File arquivo = fcCaminhoProjeto.showOpenDialog(primaryStage);
-		    if (arquivo != null) {
-		        btnCaminhoProjeto.setText(arquivo.getPath());
-		    }
-		});
-		hbCaminhoProjeto.getChildren().addAll(lblCaminhoProjeto, btnCaminhoProjeto);
+		TextField txtCaminho = new TextField();
+		txtCaminho.getStyleClass().add("field");
+		hbCaminhoProjeto.getChildren().addAll(lblCaminhoProjeto, txtCaminho);
 		
 		HBox hbDescProjeto = new HBox(50);
 		Label lblDescricao = new Label("Descrição");
 		lblDescricao.getStyleClass().add("label-form");
 		TextArea txtADescricao = new TextArea();
+		txtADescricao.getStyleClass().add("field");
 		hbDescProjeto.getChildren().addAll(lblDescricao, txtADescricao);
 		
 		HBox hbQtdMaterial = new HBox(50);
@@ -130,18 +121,11 @@ public class App extends Application {
 		hbQtdMaterial.getChildren().addAll(lblQtdMaterial, txtQtdMaterial);
 		
 		HBox hbTempoImpressao = new HBox(50);
-		Label lblTempoImpressao = new Label("Tempo de Impressão");
+		Label lblTempoImpressao = new Label("Tempo de Impressão(h)");
 		lblTempoImpressao.getStyleClass().add("label-form");
 		TextField txtTempoImpressao = new TextField();
 		txtTempoImpressao.getStyleClass().add("field");
 		hbTempoImpressao.getChildren().addAll(lblTempoImpressao, txtTempoImpressao);
-		
-		HBox hbCustoEnergia = new HBox(50);
-		Label lblCustoEnergia = new Label("Custo de Eletricidade($/kWh)");
-		lblCustoEnergia.getStyleClass().add("label-form");
-		TextField txtCustoEnergia = new TextField();
-		txtCustoEnergia.getStyleClass().add("field");
-		hbCustoEnergia.getChildren().addAll(lblCustoEnergia, txtCustoEnergia);
 		
 		HBox hbValorMaoObra = new HBox(50);
 		Label lblValorMaoObra = new Label("Valor da Mão de Obra");
@@ -160,26 +144,49 @@ public class App extends Application {
 		Button btnCalcular = new Button("Calcular");
 		btnCalcular.getStyleClass().add("btnCalcular");
 		btnCalcular.setOnAction(e->{
-			if(comboboxModelo.getValue() == null || comboboxMaterial.getValue() == null){
-				Alert erroForm = new Alert(Alert.AlertType.ERROR);
-				erroForm.setTitle("ERRO");
-				if(comboboxModelo.getValue() == null && comboboxMaterial.getValue() == null) {
-					erroForm.setContentText("Selecione o modelo e o material da impressora");
-				}
-				else if(comboboxModelo.getValue() == null) {
-					erroForm.setContentText("Selecione o modelo da impressora");
-				}else if(comboboxMaterial.getValue() == null){
-					erroForm.setContentText("Selecione o material da impressora");
-				}
-				erroForm.show();
+			if (comboboxModelo.getValue() == null || comboboxMaterial.getValue() == null) {
+
+			    Alert erroForm = new Alert(AlertType.ERROR);
+			    erroForm.setContentText("Selecione a impressora e o material.");
+			    erroForm.show();
+			    return;
 			}
-			
+			try {
+				projeto.setDescricao(txtADescricao.getText());
+				projeto.setCaminhoModelo(txtCaminho.getText());
+			    projeto.setQuantidadeMaterial(Double.parseDouble(txtQtdMaterial.getText()));
+			    projeto.setHorasImpressao(Double.parseDouble(txtTempoImpressao.getText()));
+			    projeto.setValorMaoDeObra(Double.parseDouble(txtValorMaoObra.getText()));
+			    projeto.setMargemDeLucro(Double.parseDouble(txtMargemLucro.getText()));
+
+			    double custoMaterial = calcular.calcularCustoMaterial(
+			    	    projeto.getQuantidadeMaterial(), projeto.getMaterialUsado()
+			    );
+			    double custoMaquina    = calcular.calcularCustoMaquina(projeto.getImpressoraUsada(), projeto.getHorasImpressao());
+			    double custoEnergia    = calcular.calcularCustoEnergia(projeto.getImpressoraUsada(), projeto.getHorasImpressao());
+			    double custoMaoObra    = calcular.calcularCustoMaoObra(projeto.getHorasImpressao(), projeto.getValorMaoDeObra());
+			    double custoManutencao = calcular.calcularCustoManutencao(custoMaquina);
+			    double custoTotal      = calcular.calcularCustoTotal(custoMaterial, custoEnergia, custoMaquina, custoMaoObra, custoManutencao);
+			    double valorVenda      = calcular.calcularValorVenda(custoTotal, projeto.getMargemDeLucro());
+
+			    lblMaterialValor.setText(String.format("R$ %.2f", custoMaterial));
+			    lblEnergiaValor.setText(String.format("R$ %.2f",  custoEnergia));
+			    lblImpressora.setText(String.format("R$ %.2f",    custoMaquina));
+			    lblMaodeObra.setText(String.format("R$ %.2f",     custoMaoObra));
+			    lblCustoTotal.setText(String.format("R$ %.2f",    custoTotal));
+			    lblValorVenda.setText(String.format("R$ %.2f",    valorVenda));
+
+			} catch (NumberFormatException ex) {
+			    Alert alerta = new Alert(AlertType.ERROR);
+			    alerta.setContentText("Preencha todos os campos.");
+			    alerta.show();
+			}
 		});
 		
-		container.getChildren().addAll(titulo,hbModeloImpressora, hbMaterial, hbCaminhoProjeto, hbDescProjeto, hbQtdMaterial, hbTempoImpressao, hbCustoEnergia, hbValorMaoObra, hbMargemLucro, btnCalcular);
+		container.getChildren().addAll(titulo,hbModeloImpressora, hbMaterial, hbCaminhoProjeto, hbDescProjeto, hbQtdMaterial, hbTempoImpressao, hbValorMaoObra, hbMargemLucro, btnCalcular);
 		return container;	
 	}
-	VBox vbPrinterInformation() {
+	private VBox vbPrinterInformation() {
 		VBox container = new VBox();
 		container.getStyleClass().add("section");
 	    Label titulo = new Label("Impressora Selecionada");
@@ -188,24 +195,27 @@ public class App extends Application {
 
 	    HBox hbImpressora = new HBox();
 	    viewImpressora.setFitHeight(400);
-	    viewImpressora.setFitWidth(400);
+	    viewImpressora.setFitWidth(425);
 
 	    VBox vbImpressora = new VBox();
-	    vbImpressora.getStyleClass().add("card");
+	    vbImpressora.getStyleClass().addAll("card", "card-Impressora");
 	    hbImpressora.getChildren().addAll(viewImpressora, vbImpressora);
 
 	    HBox hbValor = new HBox();
 	    Label lblValor = new Label("Preço: ");
+	    hbValor.getChildren().addAll(lblValor, fieldValorInfo);
 	    HBox hbPotencia = new HBox();
 	    Label lblPotencia = new Label("Potência: ");
 	    hbPotencia.getChildren().addAll(lblPotencia, fieldPotenciaInfo);
 
 	    HBox hbDesc = new HBox();
 	    hbDesc.getChildren().add(descInfo);
-
-	    hbValor.getChildren().addAll(lblValor, fieldValorInfo);
-	    vbImpressora.getChildren().addAll( hbValor, hbPotencia, hbDesc);
-	    container.getChildren().addAll(titulo, lblImpressoraInfo,hbImpressora);
+	    HBox hbCustoEnergia = new HBox();
+	    Label custoEnergia = new Label("Valor Kwh: 1.05");
+	    hbCustoEnergia.getChildren().addAll(custoEnergia);
+	    
+	    vbImpressora.getChildren().addAll(lblImpressoraInfo, hbValor, hbPotencia, hbCustoEnergia, hbDesc);
+	    container.getChildren().addAll(titulo, hbImpressora);
 	    return container;
 	}
 	private VBox vbResults() {
@@ -218,41 +228,47 @@ public class App extends Application {
 		VBox cardCustoMaterial = new VBox();
 		cardCustoMaterial.getStyleClass().add("card");
 		Label lblCustoMaterial = new Label("Custo do Material");
-		Label lblMaterialFormula = new Label("");
+		Label lblMaterialFormula = new Label("Gramas usadas * Custo por Grama do Material");
 		cardCustoMaterial.getChildren().addAll(lblCustoMaterial,lblMaterialValor, lblMaterialFormula);
+		
+		VBox cardCustoImpressora = new VBox();
+		cardCustoImpressora.getStyleClass().add("card");
+		Label lblCustoImpressora = new Label("Custo da Máquina");
+		Label lblImpressoraFormula = new Label("Custo por Hora / Horas de Impressão");
+		cardCustoImpressora.getChildren().addAll(lblCustoImpressora, lblImpressora, lblImpressoraFormula);
 		
 		VBox cardCustoEnergia = new VBox();
 		cardCustoEnergia.getStyleClass().add("card");
 		Label lblCustoEnergia = new Label("Custo de Energia");
+		Label lblEnergiaFormula = new Label("Energia Kwh x Valor Kwh");
 		cardCustoEnergia.getChildren().addAll(lblCustoEnergia, lblEnergiaValor, lblEnergiaFormula);
 		
-		VBox cardCustoImpressora = new VBox();
-		cardCustoImpressora.getStyleClass().add("card");
-		Label lblCustoImpressora = new Label("Custo da Impressora");
-		cardCustoImpressora.getChildren().addAll(lblCustoImpressora, lblImpressora, lblImpressoraFormula);
+		VBox cardCustoMaodeObra = new VBox();
+		cardCustoMaodeObra.getStyleClass().add("card");
+		Label lblCustoMaodeObra = new Label("Custo de Mão de Obra");
+		Label lblFormulaMaodeObra = new Label("Horas de Impressão × Valor por Hora");
+		cardCustoMaodeObra.getChildren().addAll(lblCustoMaodeObra, lblMaodeObra, lblFormulaMaodeObra);
 		
-		VBox cardCustoManutencao = new VBox();
-		cardCustoManutencao.getStyleClass().add("card");
-		Label lblCustoManutencao = new Label("Custo de Manutenção");
-		cardCustoManutencao.getChildren().addAll(lblCustoManutencao, lblManutencao, lblManutencaoFormula);
-		cards.getChildren().addAll(cardCustoMaterial, cardCustoEnergia, cardCustoImpressora, cardCustoManutencao);
 		
-		HBox hbResultados = new HBox();
+		
+		cards.getChildren().addAll(cardCustoMaterial, cardCustoImpressora, cardCustoEnergia, cardCustoMaodeObra);
+		
+		HBox hbResultados = new HBox(20);
 		VBox vbCustoTotal = new VBox();
 		VBox vbValorSugerido = new VBox();
+		vbValorSugerido.getChildren().addAll(new Label("Valor Sugerido"), lblValorVenda);
+		vbCustoTotal.getChildren().addAll(new Label("Custo Total"), lblCustoTotal);
+		
+		
 		
 		hbResultados.getChildren().addAll(vbCustoTotal, vbValorSugerido);
+		hbResultados.getStyleClass().addAll("container-resultado");
 		container.getChildren().addAll(titulo, cards,hbResultados);
 		return container;
 	}
 	@Override
     public void start(Stage stage) {
 		this.primaryStage = stage;
-		lblImpressoraInfo.getStyleClass().add("labelImpressoraInfo");
-		fieldValorInfo.getStyleClass().add("labelImpressoraInfo");
-		fieldPotenciaInfo.getStyleClass().add("labelImpressoraInfo");
-		descInfo.getStyleClass().add("labelImpressoraInfo");
-		viewImpressora.getStyleClass().add("labelImpressoraInfo");
 		
 		VBox root = new VBox(10);
 		HBox hbForm = new HBox(20);

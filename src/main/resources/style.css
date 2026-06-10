@@ -1,36 +1,215 @@
+.root{
+	-fx-background-color:#111317;
+	-fx-padding: 10px;
+	-fx-font-size: 14px;
+	-fx-text-fill: white;
+}
+
+.label {
+	-fx-text-fill: #E0E0E0;
+}
+
+.h2 {
+	-fx-font-size: 24px;
+	-fx-font-weight: bold;
+	-fx-text-fill: #FFFFFF;
+}
+
 .label-form {
     -fx-min-width: 220px;
     -fx-pref-width: 220px;
     -fx-max-width: 220px;
+    -fx-text-fill: #B0B8C8;
+    -fx-font-weight: bold;
 }
-.section{
-	-fx-border-color: black;
+.container-resultado{
+	-fx-text-fill: #23272F;
+	-fx-font-size: 32px;
+}
+.section {
+	-fx-min-width: 50%;
+	-fx-border-color: #2A2D35;
 	-fx-border-width: 1px;
-	-fx-padding:10px;
+	-fx-border-radius: 8px;
+	-fx-background-radius: 8px;
+	-fx-padding: 16px;
+	-fx-background-color: #16191F;
 }
-.card{
-	-fx-border-color: black;
+
+.card {
+	-fx-border-color: #2A2D35;
 	-fx-border-width: 1px;
-	-fx-padding:5px;
+	-fx-border-radius: 6px;
+	-fx-background-radius: 6px;
+	-fx-padding: 12px;
+	-fx-background-color: #1A1D22;
+	-fx-spacing: 6px;
+	-fx-pref-width:300px;
+	-fx-pref-height:100px;
 }
-.labelImpressoraInfo{
-	
+
+.card .label {
+	-fx-text-fill: #7A8499;
+	-fx-font-size: 11px;
 }
-.root{
-	-fx-padding: 10px;
-	-fx-font-size: 14px;
+
+.card-Impressora {
+	-fx-pref-width: 300px;
+	-fx-pref-height: 400px;
+	-fx-padding: 16px;
+	-fx-spacing: 12px;
 }
-.h2{
-	-fx-font-size: 24px;
+
+.card-Impressora .label {
+	-fx-text-fill: #B0B8C8;
+	-fx-font-size: 13px;
 }
+
 .field {
     -fx-pref-width: 250px;
+	-fx-background-color: #23272F;
+	-fx-text-fill: #E0E0E0;
+	-fx-border-color: #2A2D35;
+	-fx-border-width: 1px;
+	-fx-border-radius: 4px;
+	-fx-background-radius: 4px;
+	-fx-padding: 6px 10px;
 }
-.mini-field{
-	-fx-pref-width: 50px;
+
+.field:focused {
+	-fx-border-color: #4A90D9;
+	-fx-background-color: #1E2229;
+}
+
+.mini-field {
+	-fx-pref-width: 70px;
+	-fx-background-color: #23272F;
+	-fx-text-fill: #E0E0E0;
+	-fx-border-color: #2A2D35;
+	-fx-border-width: 1px;
+	-fx-border-radius: 4px;
+	-fx-background-radius: 4px;
+	-fx-padding: 6px 10px;
+}
+
+.mini-field:focused {
+	-fx-border-color: #4A90D9;
 }
 
 .text-area {
     -fx-pref-width: 250px;
     -fx-pref-height: 100px;
+    -fx-background-color: #23272F;
+    -fx-text-fill: #E0E0E0;
+    -fx-border-color: #2A2D35;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+}
+
+.text-area .content{
+    -fx-background-color: #23272F;
+}
+
+.combo-box {
+	-fx-background-color: #23272F;
+	-fx-text-fill: #E0E0E0;
+	-fx-border-color: #2A2D35;
+	-fx-border-width: 1px;
+	-fx-border-radius: 4px;
+	-fx-background-radius: 4px;
+}
+
+.combo-box .list-cell {
+	-fx-background-color: #23272F;
+	-fx-text-fill: #E0E0E0;
+}
+
+.combo-box-popup .list-view {
+	-fx-background-color: #1A1D22;
+	-fx-border-color: #2A2D35;
+}
+
+.combo-box-popup .list-cell {
+	-fx-background-color: #1A1D22;
+	-fx-text-fill: #E0E0E0;
+	-fx-padding: 6px 10px;
+}
+
+.combo-box-popup .list-cell:hover {
+	-fx-background-color: #23272F;
+}
+
+.combo-box .arrow-button {
+	-fx-background-color: transparent;
+}
+
+.combo-box .arrow {
+	-fx-background-color: #7A8499;
+}
+
+.button {
+	-fx-background-color: #23272F;
+	-fx-text-fill: #E0E0E0;
+	-fx-border-color: #2A2D35;
+	-fx-border-width: 1px;
+	-fx-border-radius: 4px;
+	-fx-background-radius: 4px;
+	-fx-padding: 6px 14px;
+	-fx-cursor: hand;
+}
+
+.button:hover {
+	-fx-background-color: #2A2D35;
+	-fx-border-color: #4A90D9;
+}
+
+.btnCalcular {
+	-fx-background-color: #4A90D9;
+	-fx-text-fill: #FFFFFF;
+	-fx-font-weight: bold;
+	-fx-font-size: 15px;
+	-fx-border-width: 0;
+	-fx-border-radius: 6px;
+	-fx-background-radius: 6px;
+	-fx-padding: 10px 32px;
+	-fx-cursor: hand;
+}
+
+.btnCalcular:hover {
+	-fx-background-color: #357ABD;
+}
+
+.btnCalcular:pressed {
+	-fx-background-color: #2A6099;
+}
+
+.labelImpressoraInfo {
+	-fx-text-fill: #FFFFFF;
+	-fx-font-size: 14px;
+}
+
+.scroll-bar {
+	-fx-background-color: #16191F;
+}
+
+.scroll-bar .thumb {
+	-fx-background-color: #2A2D35;
+	-fx-background-radius: 4px;
+}
+
+.scroll-bar .thumb:hover {
+	-fx-background-color: #4A90D9;
+}
+
+.scroll-bar .track {
+	-fx-background-color: #16191F;
+}
+.card-Impressora .label {
+    -fx-wrap-text: true;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+	-fx-background-color: transparent;
 }

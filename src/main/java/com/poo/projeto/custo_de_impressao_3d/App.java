@@ -1,8 +1,6 @@
 package com.poo.projeto.custo_de_impressao_3d;
 
 
-import java.io.File;
-
 import com.poo.projeto.custo_de_impressao_3d.model.Impressora3D;
 import com.poo.projeto.custo_de_impressao_3d.model.MaterialImpressao;
 import com.poo.projeto.custo_de_impressao_3d.model.ProjetoImpressao;
@@ -20,11 +18,12 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 public class App extends Application {
 	private Stage primaryStage;
+	VBox root = new VBox(10);
+	private boolean temaEscuro = false;
 	
 	//instancia da Classe calculadora
 	
@@ -263,19 +262,34 @@ public class App extends Application {
 		
 		hbResultados.getChildren().addAll(vbCustoTotal, vbValorSugerido);
 		hbResultados.getStyleClass().addAll("container-resultado");
-		container.getChildren().addAll(titulo, cards,hbResultados);
+		Button btnTema = new Button("🌙 Tema Escuro");
+		btnTema.getStyleClass().add("btnTema");
+		btnTema.setOnAction(e -> {
+		    temaEscuro = !temaEscuro;
+		    if (temaEscuro) {
+		        root.getStylesheets().remove("/style2.css");
+		        root.getStylesheets().add("/style.css");
+		        btnTema.setText("☀️ Tema Claro");
+		    } else {
+		        root.getStylesheets().remove("/style.css");
+		        root.getStylesheets().add("/style2.css");
+		        btnTema.setText("🌙 Tema Escuro");
+		    }
+		});
+		container.getChildren().addAll(titulo, cards, hbResultados, btnTema);
+		
 		return container;
 	}
 	@Override
     public void start(Stage stage) {
 		this.primaryStage = stage;
+		root = new VBox(10);
 		
-		VBox root = new VBox(10);
 		HBox hbForm = new HBox(20);
 		hbForm.getChildren().addAll(vbProjectInformation(), vbPrinterInformation());
 		root.getChildren().addAll(hbForm, vbResults());
     	root.getStyleClass().add("root");
-		root.getStylesheets().add("/style.css");
+    	root.getStylesheets().add("/style2.css");
 		
 		
         stage.setScene(new Scene(root, 800, 600));

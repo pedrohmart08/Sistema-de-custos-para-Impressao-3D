@@ -80,6 +80,15 @@
 	-fx-border-color: #4A90D9;
 	-fx-background-color: #1E2229;
 }
+.dark .btnTema {
+    -fx-background-color: #4A90D9;
+    -fx-text-fill: #FFFFFF;
+    -fx-border-width: 0;
+}
+
+.dark .btnTema:hover {
+    -fx-background-color: #357ABD;
+}
 
 .mini-field {
 	-fx-pref-width: 70px;
